@@ -1,0 +1,73 @@
+version: 2
+
+models:
+  - name: dim_product_scd2
+    description: >
+      SCD Type 2 product dimension. One row per (product_key, version); `is_current` marks the
+      open version and `valid_to` is the exclusive end of the version (9999-12-31 while open).
+      The "exactly one current row per product" invariant is enforced by
+      tests/assert_one_current_row_per_product.sql.
+    columns:
+      - name: product_sk
+        description: md5(product_key | valid_from) — stable surrogate key for one version.
+        tests: [not_null, unique]
+      - name: product_key
+        tests: [not_null]
+      - name: version_seq
+        tests: [not_null]
+      - name: availability_status
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["in_stock", "sold_out", "unknown"]
+      - name: valid_from
+        tests: [not_null]
+      - name: valid_to
+        tests: [not_null]
+      - name: is_current
+        tests: [not_null]
+      - name: official_price_krw
+        tests: [not_null]
+
+  - name: fct_restock_events
+    description: >
+      Every Sold Out -> In Stock transition, with sold-out duration (time the product was
+      unavailable) and the sell-out speed before it. Grain: one row per restock event.
+    columns:
+      - name: restock_event_id
+        tests: [not_null, unique]
+      - name: product_key
+        tests: [not_null]
+      - name: product_sk
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_product_scd2')
+              field: product_sk
+      - name: restocked_at
+        tests: [not_null]
+      - name: sold_out_duration_hours
+        tests: [not_null]
+
+  - name: mart_drop_premium
+    description: >
+      Gold mart: official price, landed cost (duty/VAT/shipping), latest resale price, resale
+      premium %, sell-out speed and restock count per product. Grain: one row per product.
+    columns:
+      - name: product_key
+        tests: [not_null, unique]
+      - name: sku
+        tests: [not_null]
+      - name: availability_status
+        tests:
+          - accepted_values:
+              values: ["in_stock", "sold_out", "unknown"]
+      - name: landed_cost_krw
+        tests: [not_null]
+      - name: premium_band
+        tests:
+          - not_null
+          - accepted_values:
+              values: ["no_resale", "below_landed", "0-25%", "25-50%", "50%+"]
+      - name: resale_premium_pct
+        description: Null when no resale listing was matched — never 0 as a stand-in.

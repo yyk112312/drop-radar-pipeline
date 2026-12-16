@@ -1,0 +1,34 @@
+name: "drop_radar"
+version: "0.1.0"
+config-version: 2
+
+# Points at dbt_project/profiles.yml (local DuckDB, no cloud account needed).
+profile: "drop_radar"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+models:
+  drop_radar:
+    staging:
+      +schema: staging
+      +materialized: view
+    intermediate:
+      +schema: staging
+      +materialized: ephemeral
+    marts:
+      +schema: marts
+      +materialized: table
+
+seeds:
+  drop_radar:
+    +schema: reference
+    +quote_columns: false
+
+vars:
+  # Fallback when a month has no row in seeds/fx_rates.csv.
+  fx_default_usd_krw: 1382.0

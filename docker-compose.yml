@@ -1,0 +1,56 @@
+# Two ways to run the project without installing Python locally:
+#
+#   docker compose run --rm pipeline     # one-shot: full Bronze -> Gold run
+#   docker compose up -d airflow         # Airflow UI on http://localhost:8080 (admin/admin)
+#
+# The repository is bind-mounted, so `data/` (the lake + warehouse.duckdb) stays on the host and
+# you can inspect it with any DuckDB client.
+
+x-common: &common
+  build:
+    context: .
+    dockerfile: docker/airflow.Dockerfile
+  image: drop-radar-pipeline:local
+  working_dir: /opt/drop-radar
+  volumes:
+    - ./:/opt/drop-radar
+  environment: &common-env
+    DROP_RADAR_HOME: /opt/drop-radar
+    DROP_RADAR_DEBUG: "0"
+    SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
+
+services:
+  pipeline:
+    <<: *common
+    profiles: ["tools"]
+    environment:
+      <<: *common-env
+      DROP_RADAR_MODE: demo
+    command: ["python", "run_pipeline.py", "--mode", "demo", "--as-of", "2026-12-16T09:00:00+09:00"]
+
+  airflow:
+    <<: *common
+    command: ["airflow", "standalone"]
+    environment:
+      <<: *common-env
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__DAGS_FOLDER: /opt/airflow/dags
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Asia/Seoul
+      AIRFLOW__WEBSERVER__EXPOSE_CONFIG: "false"
+      AIRFLOW__CORE__PARALLELISM: "2"
+    user: "${AIRFLOW_UID:-50000}:0"
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./:/opt/drop-radar
+      - ./airflow/dags:/opt/airflow/dags
+      - airflow-logs:/opt/airflow/logs
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+      start_period: 60s
+
+volumes:
+  airflow-logs:

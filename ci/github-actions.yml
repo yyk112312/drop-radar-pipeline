@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pipeline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-dev.txt
+
+      - name: Unit tests (keys, matcher, gate, collector idempotency)
+        run: pytest tests -q -m "not integration"
+
+      - name: End-to-end pipeline on demo data
+        run: python run_pipeline.py --mode demo --as-of 2026-12-16T09:00:00+09:00 --run-id ci
+
+      - name: Integration tests (dbt models + product_key parity)
+        run: pytest tests -q -m integration
+
+      - name: Circuit breaker must block a broken feed
+        shell: bash
+        run: |
+          set +e
+          python run_pipeline.py --mode demo --as-of 2026-12-16T09:00:00+09:00 --fault row_drop --run-id ci-fault
+          code=$?
+          set -e
+          echo "fault run exit code: ${code}"
+          if [ "${code}" -ne 2 ]; then echo "expected exit 2 (blocked), got ${code}"; exit 1; fi
+          python run_pipeline.py --mode demo --as-of 2026-12-16T09:00:00+09:00 --reset-breaker --run-id ci-recover
+
+      - name: Verify marts exist
+        run: |
+          python - <<'PY'
+          import duckdb
+          con = duckdb.connect("data/warehouse.duckdb", read_only=True)
+          for table in ("raw.bronze_observations", "marts.dim_product_scd2", "marts.fct_restock_events", "marts.mart_drop_premium", "meta.dq_result"):
+              rows = con.execute(f"select count(*) from {table}").fetchone()[0]
+              print(f"{table}: {rows}")
+              assert rows > 0, table
+          PY
+
+      - name: Upload run artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pipeline-run
+          path: |
+            data/quality/**/*.json
+            data/quality/**/*.md
+            data/logs/*.log
+          if-no-files-found: ignore
+          retention-days: 7

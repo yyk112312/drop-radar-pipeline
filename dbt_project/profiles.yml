@@ -1,0 +1,11 @@
+# Local-only profile: one file, one DuckDB database, zero cloud cost.
+# `DROP_RADAR_WAREHOUSE` is set by run_pipeline.py / Airflow / CI to an absolute path; when you
+# run `dbt` by hand, run it from the repository root so the relative default resolves.
+drop_radar:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DROP_RADAR_WAREHOUSE', 'data/warehouse.duckdb') }}"
+      schema: staging
+      threads: 4

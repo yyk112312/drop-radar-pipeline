@@ -1,0 +1,222 @@
+{
+  "_comment": "Synthetic catalog for the offline demo. Brand and product names are real so the data looks familiar, but every price, SKU detail, availability timeline and URL is generated. No scraped or personal data is stored here.",
+  "products": [
+    {
+      "brand": "Chrome Hearts",
+      "base_sku": "CH-FSR",
+      "name": "Forever Spacer Ring",
+      "colorway": "Silver",
+      "category": "accessory",
+      "official_price_usd": 495.0,
+      "sizes": [
+        "US 8",
+        "US 9",
+        "US 10"
+      ],
+      "drop_offset_hours": 6,
+      "sellout_after_hours": 9,
+      "restock_after_hours": 30,
+      "second_sellout_after_hours": 6,
+      "resale_multiplier": 1.62,
+      "resale_volatility": 0.06,
+      "resale_sku_prefix": "KR-"
+    },
+    {
+      "brand": "Chrome Hearts",
+      "base_sku": "CH-CHP",
+      "name": "Cross Pendant Necklace",
+      "colorway": "Silver",
+      "category": "accessory",
+      "official_price_usd": 1150.0,
+      "sizes": [
+        "OS"
+      ],
+      "drop_offset_hours": 12,
+      "sellout_after_hours": 4,
+      "restock_after_hours": null,
+      "resale_multiplier": 1.45,
+      "resale_volatility": 0.05
+    },
+    {
+      "brand": "Chrome Hearts",
+      "base_sku": "CH-TEE",
+      "name": "Multi Cross Pocket Tee",
+      "colorway": "Black",
+      "category": "apparel",
+      "official_price_usd": 380.0,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "drop_offset_hours": 3,
+      "sellout_after_hours": 14,
+      "restock_after_hours": 36,
+      "resale_multiplier": 1.28,
+      "resale_volatility": 0.04
+    },
+    {
+      "brand": "Chrome Hearts",
+      "base_sku": "CH-CAP",
+      "name": "Hollywood Trucker Cap",
+      "colorway": "Black",
+      "category": "headwear",
+      "official_price_usd": 295.0,
+      "sizes": [
+        "OS"
+      ],
+      "drop_offset_hours": 9,
+      "sellout_after_hours": null,
+      "restock_after_hours": null,
+      "resale_multiplier": 0.98,
+      "resale_volatility": 0.03,
+      "no_resale": true
+    },
+    {
+      "brand": "Nike",
+      "base_sku": "DZ5485-612",
+      "name": "Air Jordan 1 Retro High OG \"Chicago Lost & Found\"",
+      "colorway": "Varsity Red / Black",
+      "category": "footwear",
+      "official_price_usd": 180.0,
+      "sizes": [
+        "US 8",
+        "US 9",
+        "US 10"
+      ],
+      "drop_offset_hours": 0,
+      "sellout_after_hours": 2,
+      "restock_after_hours": null,
+      "resale_multiplier": 1.85,
+      "resale_volatility": 0.08,
+      "resale_sku_prefix": "KR-"
+    },
+    {
+      "brand": "Nike",
+      "base_sku": "FN7800-100",
+      "name": "Air Force 1 '07 Premium",
+      "colorway": "White / Sail",
+      "category": "footwear",
+      "official_price_usd": 145.0,
+      "sizes": [
+        "US 9",
+        "US 10"
+      ],
+      "drop_offset_hours": 15,
+      "sellout_after_hours": 20,
+      "restock_after_hours": null,
+      "resale_multiplier": 1.12,
+      "resale_volatility": 0.05
+    },
+    {
+      "brand": "Nike",
+      "base_sku": "FZ5044-133",
+      "name": "Dunk Low Retro",
+      "colorway": "Sail / University Red",
+      "category": "footwear",
+      "official_price_usd": 135.0,
+      "sizes": [
+        "US 9"
+      ],
+      "drop_offset_hours": 8,
+      "sellout_after_hours": 3,
+      "restock_after_hours": 20,
+      "second_sellout_after_hours": 8,
+      "resale_multiplier": 2.1,
+      "resale_volatility": 0.09
+    },
+    {
+      "brand": "Stüssy",
+      "base_sku": "ST8-FLC",
+      "name": "8 Ball Fleece Jacket",
+      "colorway": "Black",
+      "category": "apparel",
+      "official_price_usd": 220.0,
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "drop_offset_hours": 6,
+      "sellout_after_hours": 12,
+      "restock_after_hours": 24,
+      "resale_multiplier": 1.35,
+      "resale_volatility": 0.05
+    },
+    {
+      "brand": "Stüssy",
+      "base_sku": "ST-WT",
+      "name": "World Tour Tee",
+      "colorway": "White",
+      "category": "apparel",
+      "official_price_usd": 55.0,
+      "sizes": [
+        "M",
+        "L",
+        "XL"
+      ],
+      "drop_offset_hours": 0,
+      "sellout_after_hours": null,
+      "restock_after_hours": null,
+      "resale_multiplier": 1.05,
+      "resale_volatility": 0.03
+    },
+    {
+      "brand": "New Balance",
+      "base_sku": "M990GL6",
+      "name": "990v6 Made in USA",
+      "colorway": "Grey",
+      "category": "footwear",
+      "official_price_usd": 200.0,
+      "sizes": [
+        "US 8.5",
+        "US 9.5"
+      ],
+      "drop_offset_hours": 18,
+      "sellout_after_hours": 10,
+      "restock_after_hours": 40,
+      "resale_multiplier": 1.22,
+      "resale_volatility": 0.04,
+      "resale_sku_prefix": "KREAM24-",
+      "resale_name_style": "official"
+    },
+    {
+      "brand": "BAPE",
+      "base_sku": "BP-SHARK",
+      "name": "Shark Full Zip Hoodie",
+      "colorway": "Black",
+      "category": "apparel",
+      "official_price_usd": 429.0,
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "drop_offset_hours": 4,
+      "sellout_after_hours": 6,
+      "restock_after_hours": null,
+      "resale_multiplier": 1.55,
+      "resale_volatility": 0.07,
+      "resale_sku_prefix": "KREAM24-",
+      "price_step": {
+        "at_hours": 30,
+        "new_price_usd": 469.0
+      }
+    },
+    {
+      "brand": "Carhartt WIP",
+      "base_sku": "I029791",
+      "name": "Detroit Jacket",
+      "colorway": "Hamilton Brown",
+      "category": "apparel",
+      "official_price_usd": 249.0,
+      "sizes": [
+        "M",
+        "L"
+      ],
+      "drop_offset_hours": 21,
+      "sellout_after_hours": 26,
+      "restock_after_hours": 48,
+      "resale_multiplier": 1.18,
+      "resale_volatility": 0.04
+    }
+  ]
+}

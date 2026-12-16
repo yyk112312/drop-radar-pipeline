@@ -1,0 +1,20 @@
+version: 2
+
+seeds:
+  - name: fx_rates
+    description: Monthly USD/KRW rate used to put official USD prices and KRW resale prices on one scale.
+    columns:
+      - name: month
+        tests: [not_null, unique]
+      - name: usd_krw
+        tests:
+          - not_null
+  - name: tariff_rates
+    description: Duty / VAT / shipping assumptions per category, plus the $150 duty-free threshold.
+    columns:
+      - name: category
+        tests: [not_null, unique]
+      - name: duty_rate
+        tests: [not_null]
+      - name: vat_rate
+        tests: [not_null]

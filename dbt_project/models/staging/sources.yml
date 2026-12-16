@@ -1,0 +1,29 @@
+version: 2
+
+sources:
+  - name: raw
+    description: >
+      Landing schema written by src/drop_radar/load/bronze_loader.py from the partitioned
+      JSONL data lake. Nothing in here is ever edited by dbt — it is the replayable record.
+    schema: raw
+    tables:
+      - name: bronze_observations
+        description: One row per (feed, product-size, snapshot) observation — official drops and resale listings.
+        loaded_at_field: ingested_at
+        freshness:
+          warn_after: { count: 12, period: hour }
+          error_after: { count: 36, period: hour }
+        columns:
+          - name: source
+            description: official | resale
+          - name: product_key
+            description: "<brand_key>:<UPPER_SKU> — built by the collector in Python, never taken from the feed"
+      - name: product_match
+        description: Official SKU ↔ resale listing matches produced by the silver matcher.
+        columns:
+          - name: match_method
+            description: sku_exact | name_exact | fuzzy_name
+          - name: match_score
+            description: 0..1 confidence for the chosen pair
+      - name: load_manifest
+        description: Content hash per loaded file, so unchanged partitions are never reloaded.

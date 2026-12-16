@@ -1,0 +1,67 @@
+# drop-radar-pipeline — single configuration file for the whole pipeline.
+# No secrets here: live credentials, if ever needed, come from environment variables.
+project:
+  name: drop-radar-pipeline
+  timezone: Asia/Seoul
+
+paths:
+  bronze: data/bronze
+  silver: data/silver
+  quality: data/quality
+  state: data/state
+  warehouse: data/warehouse.duckdb
+
+collector:
+  demo:
+    window_days: 7            # how much history a backfill generates
+    interval_hours: 3         # snapshot cadence of the demo feed
+    catalog: config/demo_catalog.json
+    base_fx_usd_krw: 1382.0   # demo resale prices are derived from this rate
+  live:
+    request_timeout_seconds: 30
+    page_limit: 250
+    max_pages: 3
+    polite_delay_seconds: 1.0
+    user_agent: "drop-radar-pipeline/0.1 (portfolio project; public product feed reader)"
+
+# Official (drop) and resale feeds. `enabled` only matters for live mode.
+sources:
+  official:
+    - name: stussy_us
+      kind: shopify_feed
+      enabled: true
+      brand: "Stüssy"
+      base_url: https://www.stussy.com
+      note: "Public Shopify products.json feed — verified reachable, used for the live smoke test."
+    - name: chrome_hearts_us
+      kind: chrome_hearts_demandware
+      enabled: false
+      brand: "Chrome Hearts"
+      base_url: https://www.chromehearts.com
+      note: "The US storefront is Salesforce Commerce Cloud (no products.json). Parser hook is kept in src/drop_radar/extract/chromehearts_source.py and disabled by default."
+  resale:
+    - name: kream_feed
+      kind: kream_feed
+      enabled: false
+      brand: "*"
+      note: "KREAM exposes no public unauthenticated feed. The skeleton reads KREAM_FEED_URL / KREAM_API_KEY from the environment and stays disabled until they exist."
+
+matcher:
+  fuzzy_threshold: 0.86     # minimum token+sequence similarity for a fuzzy name match
+  ambiguity_gap: 0.03       # best-vs-second-best gap required to accept a fuzzy match
+
+quality_gate:
+  max_row_count_drop_pct: 0.80   # trip if a source loses more than 80% of its rows vs the last good run
+  max_null_sku_rate: 0.05
+  max_duplicate_rate: 0.01
+  max_staleness_hours: 26        # scheduled runs only (live mode)
+  price_spike_multiple: 10       # warn if a price is >10x the source median
+  failure_threshold: 1           # consecutive error-level failures before the breaker opens
+  cooldown_minutes: 30           # how long an open breaker blocks promotion
+
+currency:
+  default_fx_usd_krw: 1382.0
+
+notify:
+  slack_webhook_env: SLACK_WEBHOOK_URL   # optional; when unset the digest is written to stdout + data/quality/
+  top_restocks: 5

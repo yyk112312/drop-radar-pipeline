@@ -1,0 +1,11 @@
+# Runtime dependencies. Python 3.10+ (verified on 3.12 locally and 3.11 in Docker/CI).
+#
+# The dbt pins are deliberate: dbt-core 1.10+ pulls `dbt-core-experimental-parser`, which has no
+# prebuilt wheel for CPython 3.12/3.13 and fails to compile without a Rust toolchain. 1.8.9 +
+# dbt-duckdb 1.8.4 install with wheels only, and run against DuckDB 2.x (verified with 2.0.1).
+dbt-core==1.8.9
+dbt-duckdb==1.8.4
+duckdb>=1.1,<2.1
+pyarrow>=15.0
+requests>=2.31
+PyYAML>=6.0

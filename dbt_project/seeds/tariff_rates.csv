@@ -1,0 +1,6 @@
+category,duty_rate,vat_rate,shipping_krw,duty_free_threshold_usd,note
+apparel,0.13,0.10,12000,150,의류 관세 13% / 부가세 10% / 목록통관 면세한도 150달러
+footwear,0.13,0.10,15000,150,신발 관세 13% / 부가세 10%
+headwear,0.13,0.10,11000,150,모자 관세 13%
+accessory,0.08,0.10,11000,150,잡화 관세 8% / 액세서리
+default,0.08,0.10,12000,150,분류 미상 기본값
